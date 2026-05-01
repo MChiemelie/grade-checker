@@ -1,11 +1,15 @@
-const studentIdInput = document.getElementById("studentId");
-const button = document.getElementById("button");
-const gradeParagraph = document.getElementById("grade");
+const inputElement = document.getElementById("studentId");
+const buttonElement = document.getElementById("button");
+const paragraphElement = document.getElementById("grade");
 
-button.addEventListener("click", function () {
-  const id = studentIdInput.value;
+buttonElement.addEventListener("click", function () {
+  const id = inputElement.value;
+  if (id > students.length || id < 1) {
+    paragraphElement.textContent = "Please enter a valid student ID.";
+    return;
+  }
   const grade = calculateGrade(id);
-   (gradeParagraph.textContent = grade);
+  paragraphElement.textContent = grade;
 });
 
 const students = [
